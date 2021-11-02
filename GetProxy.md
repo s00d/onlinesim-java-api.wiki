@@ -1,4 +1,4 @@
-[[<< go back](https://github.com/s00d/onlinesim-php-api/wiki)]
+[[<< go back](https://github.com/s00d/onlinesim-java-api/wiki)]
 
 # Diagram
 
@@ -6,38 +6,81 @@
 
 # Methods
 
-```php
-$data = (new OnlineSimApi(getenv('APIKEY')))->proxy()->{method}();
+```java
+import ru.onlinesim.OnlineSimApi;
+
+import ru.onlinesim.apis.GetProxy;
+
+public class Run {
+	public static void main(String[] args) {
+		OnlineSimApi loader = new OnlineSimApi('apikey', 'dev_id', 'locale');
+		GetProxy proxy = loader.proxy();
+	}
+}
 ```
 
 # Example
 
-```php
-$request = new OnlineSimApi('apikey', 'locale', 'dev_id');
-$getter = $request->proxy();
-$res = $getter->get();
-var_dump($res);
-$res = $getter->state()->toArray();
-// or 
-$res = $getter->stateOne($res->tzid)->toArray();
-var_dump($res);
+
+```java
+import ru.onlinesim.OnlineSimApi;
+
+
+import ru.onlinesim.response.get_proxy.Proxy;
+import ru.onlinesim.response.get_proxy.Tariff;
+
+import ru.onlinesim.apis.GetProxy;
+
+public class Run {
+	public static void main(String[] args) {
+		OnlineSimApi loader = new OnlineSimApi('apikey', 'dev_id', 'locale');
+		GetProxy proxy = loader.proxy();
+
+		Tariff tariffs = proxy.tariffs();
+		System.out.println(tariffs.toString());
+
+		Proxy myProxy = proxy.getTraffic("100MB");
+
+		System.out.println(myProxy.toString());
+
+		Proxy myProxyDay = proxy.getDays(7);
+
+		System.out.println(myProxyDay.toString());
+
+		HashMap<java.lang.Number, Proxy> list = proxy.state();
+
+		System.out.println(list.toString());
+	}
+}
 ```
 
-## get [[docs ru](https://onlinesim.ru/docs/api/ru#getproxy)] [[docs en](https://onlinesim.ru/docs/api/en#getproxy)]
+## getDays [[docs ru](https://onlinesim.ru/docs/api/ru#getproxy)] [[docs en](https://onlinesim.ru/docs/api/en#getproxy)]
 
 Get new proxy
 
 | Params | Default | Description |
 |:-------------:|:-------------:| :-------------:|
-| $class    | days            | days or traffic |
-| $type     | private         | proxy type  for days |
-| $connect  | https           | connection type for days |
-| $count    | 1               | days count  |
-| $operator | any             | operator code |
-| $country  | 7               | country |
-| $city     | any             | city |
-| $port_count | 1             | port count for muliport |
-| $session    | true          | session for traffic |
+| days     | no         | days count |
+| type     | no         | proxy type 'shared','sharednowait','private','privatenowait','multiport' |
+| connect  | no           | connection type 'https','socks' |
+| operator | no             | operator code |
+| country  | no               | country |
+| city     | no             | city |
+| port_count | 1             | port count for muliport |
+
+***
+
+## getTraffic [[docs ru](https://onlinesim.ru/docs/api/ru#getproxy)] [[docs en](https://onlinesim.ru/docs/api/en#getproxy)]
+
+Get new proxy
+
+| Params | Default | Description |
+|:-------------:|:-------------:| :-------------:|
+| traffic     | no         | traffic 100MB, 1GB |
+| operator | no             | operator code |
+| country  | no               | country |
+| city     | no             | city |
+| session    | no          | session for traffic |
 
 ***
 
@@ -47,7 +90,7 @@ Get proxy list
 
 | Params | Default | Description |
 |:-------------:|:-------------:| :-------------:|
-| $orderby   | no            | ASC or DESC |
+| orderby   | no            | ASC or DESC |
 
 ***
 
@@ -57,7 +100,7 @@ Get selected proxy
 
 | Params | Default | Description |
 |:-------------:|:-------------:| :-------------:|
-| $tzid   | no            | operation tzid |
+| tzid   | no            | operation tzid |
 
 ***
 
@@ -67,7 +110,7 @@ Change proxy ip
 
 | Params | Default | Description |
 |:-------------:|:-------------:| :-------------:|
-| $tzid   | no            | operation tzid |
+| tzid   | no            | operation tzid |
 
 ***
 
@@ -77,7 +120,7 @@ Change proxy type
 
 | Params | Default | Description |
 |:-------------:|:-------------:| :-------------:|
-| $tzid   | no            | operation tzid |
+| tzid   | no            | operation tzid |
 
 ***
 
@@ -87,5 +130,5 @@ Add comment to proxy
 
 | Params | Default | Description |
 |:-------------:|:-------------:| :-------------:|
-| $tzid   | no            | operation tzid |
-| $comment   | no            | comment for proxy^ empty string for delete |
+| tzid   | no            | operation tzid |
+| comment   | no            | comment for proxy, empty string for delete |

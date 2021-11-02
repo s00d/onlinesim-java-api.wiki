@@ -1,4 +1,4 @@
-[[<< go back](https://github.com/s00d/onlinesim-php-api/wiki)]
+[[<< go back](https://github.com/s00d/onlinesim-java-api/wiki)]
 
 # Diagram
 
@@ -6,25 +6,56 @@
 
 # Methods
 
-```php
-$data = (new OnlineSimApi(getenv('APIKEY')))->rent()->{method}();
+```java
+import ru.onlinesim.OnlineSimApi;
+
+import ru.onlinesim.apis.GetRent;
+
+public class Run {
+	public static void main(String[] args) {
+		OnlineSimApi loader = new OnlineSimApi('apikey', 'dev_id', 'locale');
+		GetRent rent = loader.rent();
+	}
+}
 ```
 
 # Example
 
-```php
-$request = new OnlineSimApi('apikey', 'locale', 'dev_id');
-$getter = $request->rent();
-var_dump($getter->tariffs()->toArray());
-$res = $getter->get();
-var_dump($res);
-$res = $getter->state()->toArray();
-// or 
-$res = $getter->stateOne($res->tzid)->toArray();
-var_dump($res);
-...
-$res = $getter->close($res->tzid)->toArray();
+```java
+import ru.onlinesim.OnlineSimApi;
+
+import ru.onlinesim.response.get_rent.RentItem;
+import ru.onlinesim.response.get_rent.RentItemMessage;
+import ru.onlinesim.response.get_rent.Tariff;
+
+import ru.onlinesim.apis.GetRent;
+
+public class Run {
+	public static void main(String[] args) {
+		OnlineSimApi loader = new OnlineSimApi('apikey', 'dev_id', 'locale');
+		GetRent rent = loader.rent();
+
+		HashMap<String, Tariff> config = rent.tariffs();
+		System.out.println(config.toString());
+		
+		RentItem number = rent.get(7, 7);
+		System.out.println(number.toString());
+
+		int tzid = number.getTzid();
+		System.out.println(tzid);
+		RentItem selectNumber = rent.stateOne(tzid);
+		System.out.println(selectNumber.toString());
+		System.out.println(selectNumber.getLastMessage().toString());
+		System.out.println(selectNumber.getFirstMessage().toString());
+
+		HashMap<java.lang.Number, RentItem> stateNumber = rent.state();
+		System.out.println(stateNumber.toString());
+		
+		rent.close(tzid);
+	}
+}
 ```
+
 
 ## get [[docs ru](https://onlinesim.ru/docs/api/ru#getrentnum)] [[docs en](https://onlinesim.ru/docs/api/en#getrentnum)]
 
@@ -32,9 +63,9 @@ Get new rent number
 
 | Params        | Default       | Description    |
 | ------------- |:-------------:| :-------------:|
-| $country      | 7             | country |
-| $days         | 1             | count rent days |
-| $extension   | false.         | auto extension |
+| country      | no             | country |
+| days         | no             | count rent days |
+| extension   | true.         | auto extension |
 
 ***
 
@@ -50,7 +81,7 @@ Get selected number
 
 | Params | Default | Description |
 |:-------------:|:-------------:| :-------------:|
-| $tzid   | no            | oreration tzid |
+| tzid   | no            | oreration tzid |
 
 ***
 
@@ -60,8 +91,8 @@ Extend user number
 
 | Params | Default | Description |
 |:-------------:|:-------------:| :-------------:|
-| $tzid   | no            | operation tzid |
-| $days   | 1            | days count |
+| tzid   | no            | operation tzid |
+| days   | no            | days count |
 
 ***
 
@@ -71,7 +102,7 @@ Reload selected port
 
 | Params | Default | Description |
 |:-------------:|:-------------:| :-------------:|
-| $tzid   | no            | operation tzid |
+| tzid   | no            | operation tzid |
 
 ***
 
@@ -87,4 +118,4 @@ Close selected number
 
 | Params | Default | Description |
 |:-------------:|:-------------:| :-------------:|
-| $tzid   | no            | operation tzid |
+| tzid   | no            | operation tzid |

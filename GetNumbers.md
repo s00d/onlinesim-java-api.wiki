@@ -1,4 +1,4 @@
-[[<< go back](https://github.com/s00d/onlinesim-php-api/wiki)]
+[[<< go back](https://github.com/s00d/onlinesim-java-api/wiki)]
 
 # Diagram
 
@@ -6,29 +6,52 @@
 
 # Methods
 
-```php
-$data = (new OnlineSimApi(getenv('APIKEY')))->numbers()->{method}();
+```java
+import ru.onlinesim.OnlineSimApi;
+
+import ru.onlinesim.apis.GetNumbers;
+
+public class Run {
+	public static void main(String[] args) {
+		OnlineSimApi loader = new OnlineSimApi('apikey', 'dev_id', 'locale');
+		GetNumbers numbers = loader.numbers();
+	}
+}
 ```
 
 # Example
 
-```php
-$request = new OnlineSimApi('apikey', 'locale', 'dev_id');
-$getter = $request->numbers();
-var_dump($getter->tariffs()->toArray());
-$res = $getter->get('3223');
-var_dump($res);
-$res = $getter->state()->toArray();
-// or
-$res = $getter->stateOne($res->tzid)->toArray();
 
-// next message
-$getter->next($res->tzid)->toArray();
-...
-$res = $getter->state()->toArray();
-var_dump($res);
-...
-$res = $getter->close($res->tzid)->toArray();
+```java
+import ru.onlinesim.OnlineSimApi;
+
+import ru.onlinesim.response.get_numbers.Country;
+import ru.onlinesim.response.get_numbers.GetNumResult;
+import ru.onlinesim.response.get_numbers.NumberItem;
+import ru.onlinesim.response.get_numbers.NumberItemMessage;
+import ru.onlinesim.response.get_numbers.Service;
+import ru.onlinesim.response.get_numbers.Tariff;
+
+import ru.onlinesim.apis.GetNumbers;
+
+public class Run {
+	public static void main(String[] args) {
+		OnlineSimApi loader = new OnlineSimApi('apikey', 'dev_id', 'locale');
+		GetNumbers numbers = loader.numbers();
+
+		Tariff config = numbers.tariffs(7);
+		System.out.println(config.toString());
+
+		GetNumResult number = numbers.get('3223', 7);
+		System.out.println(number.toString());
+
+		HashMap<Integer, NumberItem> state = numbers.state("ASC");
+		System.out.println(state.toString());
+
+		numbers.close(number.getTzid());
+	}
+}
+
 ```
 
 ## get [[docs ru](https://onlinesim.ru/docs/api/ru#getnum)] [[docs en](https://onlinesim.ru/docs/api/en#getnum)]
@@ -37,9 +60,9 @@ Get new number for service
 
 | Params   | Default | Description |
 |:--------:|:-------:| :----------:|
-| $service | no | https://onlinesim.ru/docs/api/ru#getnum |
-| $country | 7  | country |
-| $reject  | no | exclusion list |
+| service | no | https://onlinesim.ru/docs/api/ru#getnum |
+| country | 7  | country |
+| reject  | no | exclusion list |
 
 ***
 
@@ -49,8 +72,8 @@ Get service price
 
 | Params   | Default | Description |
 |:--------:|:-------:| :----------:|
-| $country | 7  | country |
-| $service | no | https://onlinesim.ru/docs/api/ru#getnum |
+| service | no | https://onlinesim.ru/docs/api/ru#getnum |
+| country | 7  | country |
 
 
 ***
@@ -61,10 +84,7 @@ Get list number for service
 
 | Params   | Default | Description |
 |:--------:|:-------:| :----------:|
-| $message_to_code | 1 | 1 - show code, 0 - show full message |
-| $orderby | ASC | ASC or DESC |
-| $msg_list | true | true - show all message, false show one message< need next method |
-| $clean | true | if use msg_list===0 - false - display messages in a circle |
+| orderby | ASC | ASC or DESC |
 
 ***
 
@@ -74,22 +94,10 @@ Get selected number for service
 
 | Params   | Default | Description |
 |:--------:|:-------:| :----------:|
-| $message_to_code | 1 | 1 - show code, 0 - show full message |
-| $orderby | ASC | ASC or DESC |
-| $msg_list | true | true - show all message, false show one message< need next method |
-| $clean | true | if use msg_list===0 - false - display messages in a circle |
+| tzid | no | operation id |
 
 ***
 
-## next [[docs ru](https://onlinesim.ru/docs/api/ru#setoperationrevise)] [[docs en](https://onlinesim.ru/docs/api/en#setoperationrevise)]
-
-select next message
-
-| Params   | Default | Description |
-|:--------:|:-------:| :----------:|
-| $tzid | no | operation id |
-
-***
 
 ## close [[docs ru](https://onlinesim.ru/docs/api/ru#setoperationok)] [[docs en](https://onlinesim.ru/docs/api/en#setoperationok)]
 
@@ -97,7 +105,7 @@ Close selected number for service
 
 | Params   | Default | Description |
 |:--------:|:-------:| :----------:|
-| $tzid | no | operation id |
+| tzid | no | operation id |
 
 ***
 
