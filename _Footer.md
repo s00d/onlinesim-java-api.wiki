@@ -1,1 +1,1 @@
-© 2013 - 2021. **OnlineSim LLC**
+**Documentation moved:** [https://s00d.github.io/onlinesim-java-api/](https://s00d.github.io/onlinesim-java-api/)
